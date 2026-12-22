@@ -1,3 +1,6 @@
+## 26.4.1.0
+* Update to MC 26.4.1
+
 ## 26.3.0.1
 * Update to Neoforge 26.3.0.76
 

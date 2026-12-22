@@ -12,7 +12,6 @@ import com.mojang.datafixers.util.Pair;
 
 import net.commoble.jumbofurnace.advancements.AssembleJumboFurnaceTrigger;
 import net.commoble.jumbofurnace.advancements.UpgradeJumboFurnaceTrigger;
-import net.commoble.jumbofurnace.client.ClientProxy;
 import net.commoble.jumbofurnace.config.ConfigHelper;
 import net.commoble.jumbofurnace.config.ServerConfig;
 import net.commoble.jumbofurnace.jumbo_furnace.JumboFurnaceBlock;
@@ -67,7 +66,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -139,14 +137,9 @@ public class JumboFurnace
 		forgeBus.addListener(this::onAddServerReloadListeners);
 		forgeBus.addListener(this::onEntityPlaceBlock);
 		forgeBus.addListener(EventPriority.LOW, this::onRightClickBlockLow);
-		
-		if (FMLEnvironment.getDist().isClient())
-		{
-			ClientProxy.addClientListeners(modBus, forgeBus);
-		}
 	}
 	
-	private static <T> DeferredRegister<T> defreg(ResourceKey<Registry<T>> registryKey)
+	public static <T> DeferredRegister<T> defreg(ResourceKey<Registry<T>> registryKey)
 	{
 		IEventBus modBus = modBus();
 		DeferredRegister<T> register = DeferredRegister.create(registryKey, MODID);
@@ -154,7 +147,7 @@ public class JumboFurnace
 		return register;
 	}
 	
-	private static <R extends DeferredRegister<?>> R defreg(Function<String,R> defregFactory)
+	public static <R extends DeferredRegister<?>> R defreg(Function<String,R> defregFactory)
 	{
 		IEventBus modBus = modBus();
 		R register = defregFactory.apply(MODID);

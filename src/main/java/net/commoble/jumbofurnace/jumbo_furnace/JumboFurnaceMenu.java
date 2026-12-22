@@ -111,7 +111,7 @@ public class JumboFurnaceMenu extends AbstractContainerMenu
 			{
 				int x = INPUT_START_X + SLOT_SPACING*column;
 				int index = row * SLOT_COLUMNS + column;
-				this.addSlot(new ResourceHandlerSlot(inputs, inputs::set, index, x, y));
+				this.addSlot(new ResourceHandlerSlot(inputs, inputs::set, index, x, y, Slot.Section.INPUT));
 			}
 		}
 		
@@ -146,7 +146,7 @@ public class JumboFurnaceMenu extends AbstractContainerMenu
 		for (int hotbarSlot = 0; hotbarSlot < PLAYER_COLUMNS; hotbarSlot++)
 		{
 			int x = HOTBAR_START_X + SLOT_SPACING * hotbarSlot;
-			this.addSlot(new Slot(playerInventory, hotbarSlot, x, HOTBAR_START_Y));
+			this.addSlot(new Slot(playerInventory, hotbarSlot, x, HOTBAR_START_Y, Slot.Section.HOTBAR));
 		}
 		
 		// add backpack slots
@@ -157,7 +157,7 @@ public class JumboFurnaceMenu extends AbstractContainerMenu
 			{
 				int x = BACKPACK_START_X + SLOT_SPACING*column;
 				int index = row * PLAYER_COLUMNS + column + HOTBAR_SLOTS;
-				this.addSlot(new Slot(playerInventory, index, x, y));
+				this.addSlot(new Slot(playerInventory, index, x, y, Slot.Section.INVENTORY));
 			}
 		}
 

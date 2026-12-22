@@ -1,6 +1,7 @@
 package net.commoble.jumbofurnace.jumbo_furnace;
 
 import net.commoble.jumbofurnace.JumboFurnace;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
@@ -38,7 +39,7 @@ public class MultiprocessUpgradeHandler extends ItemStacksResourceHandler
 
 		public MultiprocessUpgradeSlotHandler(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition)
 		{
-			super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+			super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.SECOND_INPUT);
 		}
 
 		@Override

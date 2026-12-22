@@ -3,6 +3,7 @@ package net.commoble.jumbofurnace.jumbo_furnace;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
@@ -14,7 +15,7 @@ public class JumboFurnaceOutputSlot extends ResourceHandlerSlot
 
 	public JumboFurnaceOutputSlot(Player player, ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition)
 	{
-		super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+		super(itemHandler, itemHandler::set, index, xPosition, yPosition, Slot.Section.RESULT);
 		this.player = player;
 	}
 

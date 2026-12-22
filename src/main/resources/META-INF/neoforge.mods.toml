@@ -49,6 +49,6 @@ Jumbo Furnaces are created when a player places 27 standard furnaces in a 3x3x3 
 [[dependencies.jumbofurnace]]
     modId="minecraft"
     type="required"
-    versionRange="[26.3,26.4)"
+    versionRange="[26.4.1,27.1)"
     ordering="NONE"
     side="BOTH"

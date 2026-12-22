@@ -7,8 +7,8 @@ import net.commoble.jumbofurnace.jumbo_furnace.JumboFurnaceMenu;
 import net.commoble.jumbofurnace.recipes.InFlightRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -47,20 +47,20 @@ public class JumboFurnaceScreen extends AbstractContainerScreen<JumboFurnaceMenu
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+	public void extractBackground(GuiGraphicsExtractor graphics)
 	{
-		super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+		super.extractBackground(graphics);
 		int xStart = (this.width - this.imageWidth) / 2;
 		int yStart = (this.height - this.imageHeight) / 2;
 		
 		// draw the background
-		graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, xStart, yStart, 0,0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, xStart, yStart, 0,0, this.imageWidth, this.imageHeight, 256, 256);
 		
 		// draw progress bars
 		if (this.menu.isBurning())
 		{
 			int burnAmount = (this.menu).getBurnLeftScaled() + 1;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - burnAmount, xStart + BURN_METER_TO_X, yStart + BURN_METER_TO_Y + 14 - burnAmount, 14, burnAmount);
+			graphics.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - burnAmount, xStart + BURN_METER_TO_X, yStart + BURN_METER_TO_Y + 14 - burnAmount, 14, burnAmount);
 		}
 		
 		// draw recipes moving from left to right

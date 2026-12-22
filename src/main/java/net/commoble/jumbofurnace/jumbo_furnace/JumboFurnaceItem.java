@@ -16,7 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class JumboFurnaceItem extends Item
@@ -50,9 +50,11 @@ public class JumboFurnaceItem extends Item
 
 					placementStates.forEach(pair -> world.setBlockAndUpdate(pair.getFirst(), pair.getSecond()));
 					BlockState jumboState = placementStates.get(0).getSecond();
-					SoundType soundtype = jumboState.getSoundType(world, placePos, player);
 					// play the sound to null player because we're not placing on the client
-					world.playSound(null, placePos, jumboState.getSoundType(world, placePos, player).getPlaceSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+					BlockSoundSet soundSet = jumboState.getSounds(world, placePos, player);
+					soundSet.placeSound().ifPresent(soundHolder -> {
+						world.playSound(null, placePos, soundHolder.value(), SoundSource.BLOCKS, (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F);
+					});
 					if (player == null || !player.getAbilities().instabuild) {
 						context.getItemInHand().shrink(1);
 					}
